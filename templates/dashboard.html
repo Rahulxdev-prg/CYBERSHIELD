@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}<h1>Two-layer verification</h1><div class="grid">
+<article><h3>Layer 1: password</h3><p class="ok">Verified as {{ g.user.email }}</p></article>
+<article><h3>Layer 2: capability code</h3>{% if verified() %}<p class="ok">Verified</p><a class="btn" href="/encryption">Open vault</a>
+{% else %}<p class="bad">Not verified</p><form method="post">{% include 'csrf.html' %}<label>Code<input name="code" required autocomplete="off"></label><button>Verify code</button></form>{% endif %}</article></div>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<section class="hero"><div><h1>Protect Your Data. Detect Every Threat.</h1>
+<p>CYBERSHIELD spots SQL injection attempts, blocks unsafe input and locks sensitive records behind two checks and AES-256 encryption.</p>
+<a class="btn" href="/register">Get Started</a></div><div class="radar" aria-hidden="true"></div></section>
+<h2 id="features">Security features</h2><div class="grid">
+<article><h3>Injection detection</h3><p>Pattern analysis rates input Low, Medium or High and explains why.</p></article>
+<article><h3>Safe queries</h3><p>SQLAlchemy and bound parameters keep input separate from SQL.</p></article>
+<article><h3>Encrypted vault</h3><p>AES-256-GCM with a fresh nonce for every record.</p></article></div>
+<h2 id="how">How it works</h2><ol><li>Sign in with email and password.</li><li>Verify a capability code from your administrator.</li><li>Open your vault. Every security event is logged.</li></ol>
+<h2>Live statistics</h2><div class="grid"><article><b>{{ scans }}</b>inputs analyzed</article><article><b>{{ blocked }}</b>attempts blocked</article><article><b>{{ events }}</b>events logged</article></div>{% endblock %}

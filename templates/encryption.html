@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block body %}<h1>Encrypted vault</h1>
+<p>Records are stored as nonce plus ciphertext and authentication tag. A database leak alone does not reveal them, and tampering makes decryption fail. The key stays on the server.</p>
+<form method="post">{% include 'csrf.html' %}<label>Label<input name="label" maxlength="60" required></label><label>Sample sensitive data<textarea name="secret" maxlength="1000" required></textarea></label><button>Encrypt and save</button></form>
+{% if plain %}<article><h3 class="ok">Decrypted: {{ plain[0] }}</h3><pre>{{ plain[1] }}</pre></article>{% endif %}
+{% for r in records %}<article><h3>{{ r.label }}</h3><p class="ok">Encrypted with AES-256-GCM</p><pre>{{ r.blob }}</pre><form method="post">{% include 'csrf.html' %}<button name="record" value="{{ r.id }}">Decrypt</button></form></article>{% endfor %}{% endblock %}

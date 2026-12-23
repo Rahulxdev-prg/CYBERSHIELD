@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}<h1>SQL injection analyzer</h1><p>Input is inspected as text and never executed.</p>
+<form method="post">{% include 'csrf.html' %}<label>Test string<textarea name="query" maxlength="500" required></textarea></label><button>Analyze</button></form>
+<p>Samples: <code>alice@example.com</code> <code>' OR '1'='1</code> <code>admin'--</code> <code>1 UNION SELECT null</code></p>
+{% if result %}<article><h2 class="{{ result[0] }}">Risk: {{ result[0] }}</h2>
+<p>{{ 'Blocked as suspicious.' if result[0] in ['Medium','High'] else 'Not blocked.' }}</p><ul>{% for h in result[1] %}<li>{{ h }}</li>{% endfor %}</ul>
+<p>Recommendation: bind parameters, validate type and length, use a least-privilege database account. A pattern filter can miss attacks, so it never replaces bound parameters.</p></article>{% endif %}
+<h2>Unsafe and safe construction</h2><div class="grid"><article><h3 class="bad">Unsafe (shown only, never run)</h3><pre>"SELECT * FROM user WHERE email = '" + value + "'"
+
+SELECT * FROM user WHERE email = '{{ demo }}'</pre></article>
+<article><h3 class="ok">Safe (actually run)</h3><pre>text("SELECT COUNT(*) FROM user WHERE email = :e"), {"e": value}</pre><p>Matching rows: {{ matches }}</p>
+<form><label>Try a value<input name="name" value="{{ demo }}"></label><button>Run safe query</button></form></article></div>
+<h2>Your detection history</h2>{% set events = history %}{% include 'table.html' %}{% endblock %}

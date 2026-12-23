@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CYBERSHIELD</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"></head><body>
+<nav><a class="logo" href="/">◈ CYBERSHIELD</a>
+{% if g.user %}<a href="/dashboard">Access</a><a href="/detection">Detection</a><a href="/encryption">Vault</a><a href="/logs">Logs</a>
+{% if g.user.is_admin %}<a href="/admin">Admin</a>{% endif %}
+<form method="post" action="/logout">{% include 'csrf.html' %}<button>Sign out</button></form>
+{% else %}<a href="/#features">Features</a><a href="/#how">How it works</a><a href="/login">Sign in</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<p class="flash" role="alert">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
+<footer>CYBERSHIELD, Intelligent Database Security Platform. Use sample data only.</footer></body></html>

@@ -1,0 +1,2 @@
+<div class="scroll"><table><tr><th>Time (UTC)</th><th>Event</th><th>Level</th><th>Detail</th></tr>
+{% for e in events %}<tr><td>{{ e.at.strftime('%d %b %H:%M:%S') }}</td><td>{{ e.kind }}</td><td class="{{ e.level }}">{{ e.level }}</td><td>{{ e.detail }}</td></tr>{% else %}<tr><td colspan="4">No events yet.</td></tr>{% endfor %}</table></div>
